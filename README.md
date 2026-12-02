@@ -75,7 +75,7 @@ Per eseguire gli esperimenti è necessario trovarsi nella cartella del progetto,
    bash scripts/run_pipeline.sh --mode full --tests 1 2 --resume
    ```
 
-   Il comando diretto `python -m sketchbook run --mode full` esegue invece il test 2 sul campione predefinito da 100 richieste. Per eseguire tutte le immagini con il comando diretto, aggiungere `--test2-scope full`.
+   Anche con il comando diretto `python -m sketchbook run --mode full`, il test 2 utilizza tutte le immagini disponibili. Per eseguire il test 2 sul campione da 100 richieste si può specificare `--test2-scope sample`.
 
 ---
 

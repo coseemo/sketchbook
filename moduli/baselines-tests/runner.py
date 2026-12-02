@@ -88,8 +88,11 @@ def run(tests, model=None, mode=None, resume=False, retry_invalid=False, workers
     if workers:
         ctx.experiment["workers"] = int(workers)
 
-    if test2_scope:
+    if test2_scope is not None:
         ctx.experiment["test2_scope"] = test2_scope
+    elif ctx.experiment["run_mode"] == "full":
+        #in full il test 2 include tutte le immagini, salvo override esplicito
+        ctx.experiment["test2_scope"] = "full"
 
     logger = setup_logging(f"run_{ctx.active_model}", ctx.logs_dir)
 
