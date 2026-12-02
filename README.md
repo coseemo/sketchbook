@@ -2,6 +2,34 @@
 
 In questa repository si trova tutto il materiale raccolto e prodotto per la tesi di laurea magistrale. Al momento la "roadmap" dei primi esperimenti è la seguente:
 
+## TODO
+
+1. [X] Rileggere i paper che mi erano stati forniti per il laboratorio.
+2. [X] Eseguire alcuni esperimenti preliminari con uno o più VLM, in modo da ottenere una baseline e analizzarne i risultati.
+3. [-] Approfondire meglio il funzionamento degli agenti, la rappresentazione della conoscenza in Prolog e riguardare il sistema Aleph.
+4. [ ] Sviluppare una prima pipeline per estrarre i predicati dalle istanze del benchmark (KANDY) e convertirli in rappresentazione simbolica.
+5. [ ] Utilizzare Aleph per provare ad apprendere regole a partire dagli esempi etichettati e valutarne i risultati.
+6. [ ]
+7. [ ]
+8. [ ]
+9. [ ]
+10. [ ]
+
+---
+
+## Fonti Utilizzate
+
+- Bongard in Wonderland: Visual Puzzles that Still Make AI Go Mad?[https://arxiv.org/pdf/2410.19546]
+- BONGARD-RWR+: REAL-WORLD REPRESENTATIONS OF FINE-GRAINED CONCEPTS IN BONGARD PROBLEMS[https://arxiv.org/pdf/2508.12026]
+- BONGARD-LOGO: A New Benchmark for Human-Level Concept Learning and Reasoning[https://arxiv.org/pdf/2010.00763]
+- The KANDY Benchmark: Incremental Neuro-Symbolic Learning and Reasoning with Kandinsky Patterns[https://arxiv.org/pdf/2402.17431]
+- 
+-
+-
+-
+
+---
+
 ## Come avviare gli esperimenti
 
 Per eseguire gli esperimenti è necessario trovarsi nella cartella del progetto, attivare l'ambiente virtuale e avere già scaricato i dataset e i modelli configurati. Le impostazioni del modello, del server e della modalità di esecuzione si trovano in `configs/config_vlm.yaml`.
@@ -48,34 +76,6 @@ Per eseguire gli esperimenti è necessario trovarsi nella cartella del progetto,
    ```
 
    Il comando diretto `python -m sketchbook run --mode full` esegue invece il test 2 sul campione predefinito da 100 richieste. Per eseguire tutte le immagini con il comando diretto, aggiungere `--test2-scope full`.
-
----
-
-## TODO
-
-1. [X] Rileggere i paper che mi erano stati forniti per il laboratorio.
-2. [X] Eseguire alcuni esperimenti preliminari con uno o più VLM, in modo da ottenere una baseline e analizzarne i risultati.
-3. [-] Approfondire meglio il funzionamento degli agenti, la rappresentazione della conoscenza in Prolog e riguardare il sistema Aleph.
-4. [ ] Sviluppare una prima pipeline per estrarre i predicati dalle istanze del benchmark (KANDY) e convertirli in rappresentazione simbolica.
-5. [ ] Utilizzare Aleph per provare ad apprendere regole a partire dagli esempi etichettati e valutarne i risultati.
-6. [ ]
-7. [ ]
-8. [ ]
-9. [ ]
-10. [ ]
-
----
-
-## Fonti Utilizzate
-
-- Bongard in Wonderland: Visual Puzzles that Still Make AI Go Mad?[https://arxiv.org/pdf/2410.19546]
-- BONGARD-RWR+: REAL-WORLD REPRESENTATIONS OF FINE-GRAINED CONCEPTS IN BONGARD PROBLEMS[https://arxiv.org/pdf/2508.12026]
-- BONGARD-LOGO: A New Benchmark for Human-Level Concept Learning and Reasoning[https://arxiv.org/pdf/2010.00763]
-- The KANDY Benchmark: Incremental Neuro-Symbolic Learning and Reasoning with Kandinsky Patterns[https://arxiv.org/pdf/2402.17431]
-- 
--
--
--
 
 ---
 
