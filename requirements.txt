@@ -1,0 +1,7 @@
+pyyaml
+requests
+pandas
+numpy
+matplotlib
+pillow
+huggingface_hub

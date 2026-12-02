@@ -4,6 +4,9 @@ paths:
   results_dir: "results"
   experiments_dir: "results/vlm_preliminary"
 
+  #cartella dei log (server, esperimenti, tmux)
+  logs_dir: "logs"
+
 #dataset disponibili e relativi manifest
 datasets:
   kandy:
@@ -23,11 +26,45 @@ datasets:
     image_manifest: "image_manifest.csv"
     cross_test_manifest: "cross_test/manifest.csv"
 
+#sorgenti per scaricare i dataset originali (python -m sketchbook download-data)
+downloads:
+
+  #kandy: release github del benchmark (zip da estrarre in data/<destinazione>)
+  kandy:
+    base_url: "https://github.com/continual-nesy/KANDYBenchmark/releases/download/datasets_v0.0.1"
+    files:
+      easy:
+        zip: "easy_100x20_1.0-1.0.zip"
+        destination: "easy"
+
+      hard:
+        zip: "hard_100x18_1.0-1.0.zip"
+        destination: "hard"
+
+      #prompt per i vlm: fondali bongard con le tre rappresentazioni
+      kandy_bongard:
+        zip: "kandy-bongard.zip"
+        destination: "kandy-bongard"
+
+  #bongard-rwr+: dataset su hugging face
+  rwr_plus:
+    repo_id: "bongard-rwr-plus/bongard-rwr-plus"
+    repo_type: "dataset"
+    destination: "bongard-rwr-plus"
+
 #modello da utilizzare e modelli disponibili
 models:
-  active: "qwen35_2b"
+
+  #modello attivo, sovrascrivibile da riga di comando (--model) oppure con la variabile VLM_MODEL
+  active: "qwen38_27b"
+
+  #cartella della cache locale di hugging face per recuperare i modelli
+  #sul server conviene spostarla su un disco grande: export HF_HOME=/percorso/grande/hf
   hf_cache_dir: "~/.cache/huggingface/hub"
+
   available:
+
+    #qwen 3.5 2b (modello piccolo già usato in locale, non serve scaricarlo sul server)
     qwen35_2b:
       label: "Qwen 3.5 2B Q4_K_M"
       repo: "models--gguf--Qwen3.5-2B-GGUF"
@@ -36,33 +73,226 @@ models:
       model_path: null
       mmproj_path: null
 
+    #gemma 4 e2b-it (modello piccolo già usato in locale)
     gemma4_e2b_it:
       label: "Gemma 4 E2B-it Q4_0"
+      hf_repo: "ggml-org/gemma-4-E2B-it-GGUF"
       repo: "models--ggml-org--gemma-4-E2B-it-GGUF"
       model_file: "gemma-4-E2B-it-Q4_0.gguf"
       mmproj_file: "mmproj-gemma-4-E2B-it-Q8_0.gguf"
       model_path: null
       mmproj_path: null
 
+    #qwen 3.8 27b: modello denso, circa 17 gb a Q4, sta interamente su una gpu da 24 gb
+    #model_file e mmproj_file possono essere liste di pattern:
+    #viene usato il primo che trova un riscontro nel repository
+    qwen38_27b:
+      label: "Qwen 3.8 27B UD-Q4"
+      hf_repo: "unsloth/Qwen3.8-27B-GGUF"
+      repo: "models--unsloth--Qwen3.8-27B-GGUF"
+      model_file: ["*UD-Q4_K_XL.gguf", "*UD-Q4_K_M.gguf", "*Q4_K_M.gguf"]
+      #F16 per primo: le gpu turing (rtx 2080 ti) non hanno bf16 nativo
+      mmproj_file: ["mmproj-F16.gguf", "mmproj-BF16.gguf", "mmproj-F32.gguf"]
+      model_path: null
+      mmproj_path: null
+
+      #sovrascrive le impostazioni globali di server / experiment solo per questo modello
+      #pensato per 2 x 11 gb di vram: il modello (~18 gb) viene ripartito tra le due gpu
+      server:
+        context_size: 16384
+        gpu_layers: "all"
+        cache_type_k: "q8_0"
+        cache_type_v: "q8_0"
+
+      #campionamento consigliato da qwen per la modalità thinking
+      #per tornare al greedy come nei test preliminari: temperature 0.0 e top_k/min_p/presence_penalty a null
+      experiment:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+
+    #stesso modello con quantizzazione Q3 (~14 gb): da usare se il Q4 non sta nella vram
+    qwen38_27b_q3:
+      label: "Qwen 3.8 27B UD-Q3"
+      hf_repo: "unsloth/Qwen3.8-27B-GGUF"
+      repo: "models--unsloth--Qwen3.8-27B-GGUF"
+      model_file: ["*UD-Q3_K_XL.gguf", "*UD-Q3_K_M.gguf", "*Q3_K_M.gguf"]
+      mmproj_file: ["mmproj-F16.gguf", "mmproj-BF16.gguf", "mmproj-F32.gguf"]
+      model_path: null
+      mmproj_path: null
+
+      server:
+        context_size: 16384
+        gpu_layers: "all"
+        cache_type_k: "q8_0"
+        cache_type_v: "q8_0"
+
+      experiment:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+
+    #qwen 3.8 flash-next: moe da 125b parametri totali e 6b attivi (architettura qwen4exp)
+    #quantizzazione Q4: circa 100-110 gb tra gpu e ram, pensata per gpu da 24-32 gb con 96-128 gb di ram
+    #attenzione: con 120 gb di ram totali e 22 gb di vram è al limite (resta poco per sistema e kv cache),
+    #su quella macchina conviene qwen38_flash_next_q2
+    qwen38_flash_next:
+      label: "Qwen 3.8 Flash-Next UD-Q4_K_XL"
+      hf_repo: "unsloth/Qwen3.8-Flash-Next-GGUF"
+      repo: "models--unsloth--Qwen3.8-Flash-Next-GGUF"
+
+      #il modello è diviso in più file: si indica il primo, gli altri vengono scaricati e trovati in automatico
+      model_file: ["UD-Q4_K_XL/*-00001-of-*.gguf"]
+      mmproj_file: ["mmproj-F16.gguf", "mmproj-BF16.gguf"]
+      model_path: null
+      mmproj_path: null
+
+      server:
+        context_size: 16384
+        gpu_layers: "all"
+
+        #gli esperti (moe) restano nella ram di sistema, attention e kv cache vanno in gpu
+        cpu_moe: true
+        cache_type_k: "q8_0"
+        cache_type_v: "q8_0"
+
+      experiment:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+
+    #stesso modello ma quantizzazione Q2: circa 75-80 gb, per gpu da 16-24 gb con 64-96 gb di ram
+    #è la variante adatta a 2 x 11 gb di vram + 120 gb di ram (esperti in ram, attention nelle gpu)
+    qwen38_flash_next_q2:
+      label: "Qwen 3.8 Flash-Next UD-Q2_K_XL"
+      hf_repo: "unsloth/Qwen3.8-Flash-Next-GGUF"
+      repo: "models--unsloth--Qwen3.8-Flash-Next-GGUF"
+      model_file: ["UD-Q2_K_XL/*-00001-of-*.gguf"]
+      mmproj_file: ["mmproj-F16.gguf", "mmproj-BF16.gguf"]
+      model_path: null
+      mmproj_path: null
+
+      server:
+        context_size: 16384
+        gpu_layers: "all"
+        cpu_moe: true
+        cache_type_k: "q8_0"
+        cache_type_v: "q8_0"
+
+      experiment:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+
 #impostazioni di llama.cpp
 server:
+
+  #llama-server per eseguire il modello ed esporre un'interfaccia http utilizzabile dagli script python
+  #se non è nel PATH viene cercato in $LLAMA_CPP_DIR/build/bin e in ./bin (creato da scripts/setup_remote.sh)
   executable: "llama-server"
+
+  #127.0.0.1 per non esporre il server su internet: dal proprio computer ci si collega con un tunnel ssh
+  #(ssh -L 8080:127.0.0.1:8080 utente@server)
   host: "127.0.0.1"
   port: 8080
-  context_size: 8192
-  reasoning_budget: 512
+
+  #contesto totale in token, condiviso tra gli slot paralleli
+  context_size: 16384
+
+  #null = tutti i core disponibili
+  cpu_threads: null
+
+  #layer del modello in gpu: un numero, "all" oppure "auto"
+  #0 = tutto su cpu (come nei test locali)
+  gpu_layers: "all"
+
+  #true per far girare anche il proiettore multimodale sulla gpu
+  mmproj_offload: true
+
+  #flash attention: "on", "off" oppure "auto"
+  flash_attn: "on"
+
+  #più gpu: split_mode "layer" (default di llama.cpp, a blocchi di layer) / "row" / "none",
+  #tensor_split le proporzioni tra le gpu, es. "1,1" (null = automatico in base alla memoria libera)
+  split_mode: null
+  tensor_split: null
+
+  #quantizzazione della kv cache (null = f16), q8_0 dimezza la memoria quasi senza perdite
+  cache_type_k: null
+  cache_type_v: null
+
+  #richieste gestite in parallelo dal server (vedi experiment.workers)
+  parallel: 1
+
+  #moe: true tiene tutti gli esperti in ram, n_cpu_moe tiene in ram solo quelli dei primi N layer
+  cpu_moe: false
+  n_cpu_moe: null
+
+  #lascia che llama.cpp adatti i parametri non impostati alla memoria disponibile della gpu
+  fit: true
+
+  #abilita l'endpoint /metrics, utile per il monitoraggio
+  metrics: true
+
+  #budget dedicato al ragionamento: con i modelli grandi 512 token sono troppo pochi
+  reasoning_budget: 4096
+
+  #istruzione quando il budget di ragionamento viene esaurito
   reasoning_budget_message: "Stop analyzing and provide the final answer now. Follow the requested output format exactly."
-  cpu_threads: 8
-  gpu_layers: 0
-  mmproj_offload: false
-  request_timeout: 600
+
+  #argomenti aggiuntivi passati così come sono a llama-server (es. ["--ple", "percorso/file.gguf"])
+  extra_args: []
+
+  #tempo massimo di attesa per una risposta, i modelli grandi con thinking sono più lenti
+  request_timeout: 1800
+
+  #secondi di attesa per il caricamento del modello (i modelli moe da 100 gb sono lenti ad avviarsi)
+  startup_timeout: 1800
 
 #impostazioni delle prove preliminari
 experiment:
+
+  #pilot per verificare la pipeline su pochi esempi, full per la pipeline completa
   run_mode: "full"
   pilot_limit: 1
+
+  #temperature a 0 per risposte più consistenti (i profili qwen 3.8 la sovrascrivono)
   temperature: 0.0
   top_p: 1.0
+
+  #parametri di campionamento aggiuntivi, null = non vengono inviati al server
+  top_k: null
+  min_p: null
+  presence_penalty: null
+
+  #per riproducibilità
   seed: 42
-  max_output_tokens: 1024
+
+  #con il thinking attivo i token di ragionamento rientrano in max_tokens, quindi il limite va alzato
+  max_output_tokens: 8192
+
+  #test 2: sample = 100 richieste (25 immagini per dataset, come nel notebook), full = tutte le immagini
+  #di tutti i problemi, ciascuna con entrambe le regole (sovrascrivibile con run --test2-scope)
+  test2_scope: "sample"
+
+  #il test 3 produce 20 ipotesi in json, serve più spazio (prompt + risposta devono stare in context_size)
+  test3_max_output_tokens: 12288
+
+  #modalità di ragionamento (viene passata al server all'avvio)
   thinking_enabled: true
+
+  #richieste in parallelo dal client, richiede server.parallel >= workers
+  workers: 1
+
+#notifiche opzionali a fine run o in caso di errore: i segreti si passano come variabili d'ambiente
+#NTFY_TOPIC (ntfy.sh), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID, WEBHOOK_URL (slack/discord)
+notifications:
+  enabled: true
