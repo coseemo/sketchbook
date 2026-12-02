@@ -1,0 +1,25 @@
+{
+  "model": "qwen38_27b",
+  "model_label": "Qwen 3.8 27B UD-Q4",
+  "mode": "full",
+  "pid": 1482272,
+  "started_at": "2026-11-28T21:30:17",
+  "updated_at": "2026-11-29T06:02:29",
+  "current_test": "test_2_rule_application",
+  "finished": true,
+  "error": null,
+  "tests": {
+    "test_2_rule_application": {
+      "started_at": "2026-11-28T21:30:17",
+      "done": 1676,
+      "total": 1676,
+      "file": "/storage/borghini/bongard/results/vlm_preliminary/qwen38_27b/test_2_rule_application_20261126_101029.jsonl",
+      "updated_at": "2026-11-29T06:02:29",
+      "finished": true,
+      "statuses": {
+        "valid_output": 1571,
+        "invalid_output_format": 5
+      }
+    }
+  }
+}

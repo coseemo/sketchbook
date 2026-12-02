@@ -1,0 +1,25 @@
+2026-11-26 00:38:29 | INFO | easy: scarico https://github.com/continual-nesy/KANDYBenchmark/releases/download/datasets_v0.0.1/easy_100x20_1.0-1.0.zip
+2026-11-26 00:38:29 | INFO |   easy_100x20_1.0-1.0.zip: 10%
+2026-11-26 00:38:29 | INFO |   easy_100x20_1.0-1.0.zip: 20%
+2026-11-26 00:38:29 | INFO | easy: estraggo in /storage/borghini/bongard/data/easy
+2026-11-26 00:38:30 | INFO | easy: OK
+2026-11-26 00:38:30 | INFO | hard: scarico https://github.com/continual-nesy/KANDYBenchmark/releases/download/datasets_v0.0.1/hard_100x18_1.0-1.0.zip
+2026-11-26 00:38:31 | INFO |   hard_100x18_1.0-1.0.zip: 10%
+2026-11-26 00:38:31 | INFO |   hard_100x18_1.0-1.0.zip: 20%
+2026-11-26 00:38:31 | INFO |   hard_100x18_1.0-1.0.zip: 30%
+2026-11-26 00:38:31 | INFO |   hard_100x18_1.0-1.0.zip: 40%
+2026-11-26 00:38:31 | INFO | hard: estraggo in /storage/borghini/bongard/data/hard
+2026-11-26 00:38:31 | INFO | hard: OK
+2026-11-26 00:38:31 | INFO | kandy_bongard: scarico https://github.com/continual-nesy/KANDYBenchmark/releases/download/datasets_v0.0.1/kandy-bongard.zip
+2026-11-26 00:38:32 | INFO |   kandy-bongard.zip: 10%
+2026-11-26 00:38:32 | INFO |   kandy-bongard.zip: 20%
+2026-11-26 00:38:32 | INFO | kandy_bongard: estraggo in /storage/borghini/bongard/data/kandy-bongard
+2026-11-26 00:38:32 | INFO | kandy_bongard: OK
+2026-11-26 00:38:33 | INFO | rwr_plus: scarico bongard-rwr-plus/bongard-rwr-plus da hugging face
+2026-11-26 01:19:45 | INFO | rwr_plus: OK
+2026-11-26 01:19:45 | INFO | 
+Verifica finale:
+2026-11-26 01:19:45 | INFO | easy: OK - /storage/borghini/bongard/data/easy
+2026-11-26 01:19:45 | INFO | hard: OK - /storage/borghini/bongard/data/hard
+2026-11-26 01:19:45 | INFO | kandy_bongard: OK - /storage/borghini/bongard/data/kandy-bongard
+2026-11-26 01:19:45 | INFO | rwr_plus: OK - /storage/borghini/bongard/data/bongard-rwr-plus

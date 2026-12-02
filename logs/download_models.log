@@ -1,0 +1,15 @@
+2026-11-26 01:20:15 | INFO | Modello: Qwen 3.8 27B UD-Q4 (unsloth/Qwen3.8-27B-GGUF)
+2026-11-26 01:20:16 | INFO | File da scaricare:
+2026-11-26 01:20:16 | INFO |      16.4 GB  Qwen3.8-27B-UD-Q4_K_XL.gguf
+2026-11-26 01:20:16 | INFO |     884.6 MB  mmproj-F16.gguf
+2026-11-26 01:20:16 | INFO | Totale: 17.3 GB
+2026-11-26 01:20:16 | INFO | Cache: /home/borghini/.cache/huggingface/hub (liberi: 56.2 GB)
+2026-11-26 01:22:01 | INFO | Modello: Qwen 3.8 27B UD-Q4 (unsloth/Qwen3.8-27B-GGUF)
+2026-11-26 01:22:02 | INFO | File da scaricare:
+2026-11-26 01:22:02 | INFO |      16.4 GB  Qwen3.8-27B-UD-Q4_K_XL.gguf
+2026-11-26 01:22:02 | INFO |     884.6 MB  mmproj-F16.gguf
+2026-11-26 01:22:02 | INFO | Totale: 17.3 GB
+2026-11-26 01:22:02 | INFO | Cache: /home/borghini/.cache/huggingface/hub (liberi: 56.1 GB)
+2026-11-26 01:48:41 | INFO | Download completato e verificato.
+2026-11-26 01:48:41 | INFO | File GGUF: /home/borghini/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q4_K_XL.gguf
+2026-11-26 01:48:41 | INFO | File mmproj: /home/borghini/.cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF/snapshots/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/mmproj-F16.gguf
