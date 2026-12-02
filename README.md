@@ -2,6 +2,55 @@
 
 In questa repository si trova tutto il materiale raccolto e prodotto per la tesi di laurea magistrale. Al momento la "roadmap" dei primi esperimenti è la seguente:
 
+## Come avviare gli esperimenti
+
+Per eseguire gli esperimenti è necessario trovarsi nella cartella del progetto, attivare l'ambiente virtuale e avere già scaricato i dataset e i modelli configurati. Le impostazioni del modello, del server e della modalità di esecuzione si trovano in `configs/config_vlm.yaml`.
+
+1. Installare le dipendenze e preparare i dati, se non sono già disponibili:
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   python -m sketchbook download-data
+   python -m sketchbook download-models
+   ```
+
+2. Avviare il server del modello in una finestra del terminale:
+
+   ```bash
+   python -m sketchbook server start
+   ```
+
+   Per controllare che il server sia pronto e che il modello risponda correttamente:
+
+   ```bash
+   python -m sketchbook server wait
+   python -m sketchbook smoke
+   ```
+
+3. Avviare gli esperimenti. Per una verifica rapida della pipeline si può usare la modalità `pilot`; per eseguire la pipeline completa:
+
+   ```bash
+   bash scripts/run_pipeline.sh --mode full
+   ```
+
+   In modalità `full`, il test 2 utilizza tutte le immagini disponibili. Se si vuole eseguire soltanto un sottoinsieme dei test, si può specificare, per esempio:
+
+   ```bash
+   bash scripts/run_pipeline.sh --mode full --tests 1 2
+   ```
+
+   La pipeline aspetta che il server sia pronto, esegue lo smoke test, avvia i test richiesti e calcola le metriche del test 2. Per riprendere un'esecuzione interrotta senza ripetere le richieste già completate:
+
+   ```bash
+   bash scripts/run_pipeline.sh --mode full --tests 1 2 --resume
+   ```
+
+   Il comando diretto `python -m sketchbook run --mode full` esegue invece il test 2 sul campione predefinito da 100 richieste. Per eseguire tutte le immagini con il comando diretto, aggiungere `--test2-scope full`.
+
+---
+
 ## TODO
 
 1. [X] Rileggere i paper che mi erano stati forniti per il laboratorio.
